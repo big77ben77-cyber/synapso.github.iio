@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synapso | AI Growth Agency</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --bg-color: #050505;
+            --text-color: #e0e0e0;
+            --primary-color: #00f2ff; /* Neon Cyan */
+            --secondary-color: #7000ff; /* Neon Purple */
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --font-main: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Nav */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-transform: lowercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .lang-switch button {
+            background: none;
+            border: 1px solid var(--text-color);
+            color: var(--text-color);
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .lang-switch button.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(112, 0, 255, 0.15) 0%, rgba(5, 5, 5, 1) 70%);
+            padding-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            color: #aaa;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #666;
+            margin-top: 50px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Simplified for mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Synapso<span>.space</span></div>
+                <div class="lang-switch">
+                    <button onclick="setLang('bg')" id="btn-bg" class="active">BG</button>
+                    <button onclick="setLang('en')" id="btn-en">EN</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1 data-key="hero_title">Превръщаме хаоса в продажби с AI</h1>
+            <p data-key="hero_desc">Ние внедряваме дигитални служители, които отговарят на клиенти мигновено, генерират съдържание и работят 24/7.</p>
+            <a href="#contact" class="btn" data-key="cta_button">Заявете безплатен одит</a>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title" data-key="services_title">Нашите Решения</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3 data-key="serv1_title">AI Чатботове</h3>
+                    <p data-key="serv1_desc">Умни асистенти за Instagram и WhatsApp, които продават вместо вас. Реагират за 3 секунди.</p>
+                </div>
+                <div class="card">
+                    <h3 data-key="serv2_title">Контент Растеж</h3>
+                    <p data-key="serv2_desc">Генериране на вирусни сценарии и видеа чрез AI. Повече видимост с по-малко разходи.</p>
+                </div>
+                <div class="card">
+                    <h3 data-key="serv3_title">CRM Автоматизация</h3>
+                    <p data-key="serv3_desc">Свързваме маркетинга и продажбите в една система. Нито един клиент няма да бъде забравен.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <h3 data-key="footer_contact">Свържете се с нас</h3>
+            <p>Email: hello@synapso.space</p>
+            <p>Sofia, Bulgaria</p>
+            <br>
+            <p>&copy; 2025 Synapso Agency. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dictionary with translations
+        const translations = {
+            bg: {
+                hero_title: "Превръщаме хаоса в продажби с AI",
+                hero_desc: "Ние внедряваме дигитални служители, които отговарят на клиенти мигновено, генерират съдържание и работят 24/7.",
+                cta_button: "Заявете безплатен одит",
+                services_title: "Нашите Решения",
+                serv1_title: "AI Чатботове за Продажби",
+                serv1_desc: "Умни асистенти за Instagram и WhatsApp, които продават вместо вас. Реагират за 3 секунди.",
+                serv2_title: "Контент Растеж",
+                serv2_desc: "Генериране на вирусни сценарии и видеа чрез AI. Повече видимост с по-малко разходи.",
+                serv3_title: "CRM Автоматизация",
+                serv3_desc: "Свързваме маркетинга и продажбите в една система. Нито един клиент няма да бъде забравен.",
+                footer_contact: "Свържете се с нас"
+            },
+            en: {
+                hero_title: "Turning Chaos into Sales with AI",
+                hero_desc: "We deploy digital employees that answer clients instantly, generate content, and work 24/7 without burnout.",
+                cta_button: "Request Free Audit",
+                services_title: "Our Solutions",
+                serv1_title: "AI Sales Chatbots",
+                serv1_desc: "Smart assistants for Instagram and WhatsApp that sell for you. Response time: 3 seconds.",
+                serv2_title: "Content Growth",
+                serv2_desc: "Generating viral scripts and videos via AI. More visibility with lower costs.",
+                serv3_title: "CRM Automation",
+                serv3_desc: "Connecting marketing and sales into one system. No lead is ever left behind.",
+                footer_contact: "Contact Us"
+            }
+        };
+
+        function setLang(lang) {
+            // Save to localStorage
+            localStorage.setItem("siteLang", lang);
+
+            // Update HTML lang attribute
+            document.documentElement.setAttribute("lang", lang);
+
+            // Update Text
+            const elements = document.querySelectorAll('[data-key]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[lang][key]) {
+                    el.innerText = translations[lang][key];
+                }
+            });
+
+            // Update Buttons Style
+            document.getElementById('btn-bg').classList.toggle('active', lang === 'bg');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+        }
+        // Auto-load saved language
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedLang = localStorage.getItem("siteLang") || "bg"; // default bg
+            setLang(savedLang);
+        });
+    </script>
+
+</body>
+</html>
